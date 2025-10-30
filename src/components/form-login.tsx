@@ -29,7 +29,11 @@ export function LoginForm({
         console.log('Logged in user:', user);
 
         if (user) {
-            navigate('/dashboard'); // chuyển sang dashboard
+            navigate('/dashboard', {
+                state: {
+                    user,
+                }
+            });
         } else {
             alert('Sai tài khoản hoặc mật khẩu!');
             console.log('Login failed');

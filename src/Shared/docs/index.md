@@ -138,9 +138,22 @@ export default function DemoList() {
 }
 
 ```
+
 ### cookie
+
 Session Cookie
 Được lưu tạm thời trong bộ nhớ máy tính trong lúc bạn đang truy cập Website đó và sẽ tự động xóa khi bạn đóng trình duyệt, bạn sẽ rất dễ dàng bắt gặp những Session Cookie này khi đang truy cập Website và máy hết pin tắt đột ngột, bạn có thể mở máy tính lên, trình duyệt sẽ tự động hỏi bạn có muốn load lại những trang mà bạn đã từng truy cập lúc nãy không.
 
 Persistent Cookie
 Được lưu trên ổ cứng máy tính và không bị xóa khi bạn đóng trình duyệt. Bạn có thể thấy loại Cookie này khi bạn quay trở lại một trang web nào đó và thông tin đăng nhập của bạn vẫn còn sẵn, không bị mất đi.
+
+### DOMAIN
+
+Kn: Domain là một địa chỉ duy nhất trên internet, ánh xạ đến địa chỉ ip, được sử dụng để xác định và truy cập vào một trang web hoặc tài nguyên trực tuyến khác. Nó thường được biểu diễn dưới dạng một chuỗi các ký tự, số và dấu gạch ngang, ví dụ: "example.com".
+
+- Địa chỉ thực tế của một trang web là một địa chỉ IP phức tạp (ví dụ: 192.0.2.2), nhưng nhờ DNS , người dùng có thể nhập tên miền thân thiện với người dùng và được chuyển hướng đến trang web họ đang tìm kiếm. Quá trình này được gọi là tra cứu DNS.
+- Một domain thường bao gồm hai phần chính: phần tên miền (domain name) và phần mở rộng (domain extension). Phần tên miền thường là tên duy nhất và phản ánh nội dung hoặc thương hiệu của trang web, ví dụ: "google".
+
+- Phần mở rộng được thêm vào phần tên miền và thường chỉ định loại domain hoặc quốc gia, ví dụ: ".com" cho các trang web thương mại, ".org" cho các tổ chức phi lợi nhuận, hoặc ".vn" cho các trang web tại Việt Nam.
+- DNS là hệ thống dịch tên miền thân thiện với người dùng thành địa chỉ IP dạng chữ và số, cho phép trình duyệt tải đúng trang web khi nhập tên miền.
+- URL là địa chỉ web bao gồm tên miền, giao thức (như "https") và đường dẫn cụ thể đến một trang hoặc tài nguyên trên trang web.
