@@ -10,10 +10,35 @@ import {
 
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { useNavigate } from 'react-router-dom'
+import { login } from "@/api/user"
 export function LoginForm({
     className,
     ...props
 }: React.ComponentProps<"div">) {
+    const navigate = useNavigate();
+
+    const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+
+        const email = (e.currentTarget.elements.namedItem('email') as HTMLInputElement).value;
+        const password = (e.currentTarget.elements.namedItem('password') as HTMLInputElement).value;
+        console.log('Logging in with', { email, password });
+
+        const user = await login({ email, password }); // 🔥 gọi API thật
+        console.log('Logged in user:', user);
+
+        if (user) {
+            navigate('/dashboard'); // chuyển sang dashboard
+        } else {
+            alert('Sai tài khoản hoặc mật khẩu!');
+            console.log('Login failed');
+        }
+    };
+
+
+
+
     return (
         <div className={cn("flex flex-col gap-6", className)} {...props}>
             <Card>
@@ -24,7 +49,7 @@ export function LoginForm({
                     </CardDescription>
                 </CardHeader>
                 <CardContent>
-                    <form>
+                    <form onSubmit={handleLogin} >
                         <div className="flex flex-col gap-6">
                             <div className="grid gap-3">
                                 <Label htmlFor="email">Email</Label>
@@ -48,7 +73,7 @@ export function LoginForm({
                                 <Input id="password" type="password" required />
                             </div>
                             <div className="flex flex-col gap-3">
-                                <Button type="submit" className="w-full">
+                                <Button type="submit" className="w-full" >
                                     Login
                                 </Button>
                                 <Button variant="outline" className="w-full">
@@ -65,6 +90,6 @@ export function LoginForm({
                     </form>
                 </CardContent>
             </Card>
-        </div>
+        </div >
     )
 }

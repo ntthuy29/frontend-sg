@@ -58,13 +58,14 @@ export const register = async (data: RegisterDto): Promise<AuthResponse> => {
         tokenStore.setRefreshToken(response.data.refresh_token);
     }
     
+    
     return response.data;
 };
 
-export const login = async (data: LoginDto): Promise<AuthResponse> => {
+export const login = async (data: LoginDto) => {
     const response = await axiosMutator<AuthResponse>({
         method: 'POST',
-        url: '/auth/login',
+        url: '/users/login',
         data,
         isPublic: true, // Mark as public endpoint
     } as any);
@@ -76,8 +77,9 @@ export const login = async (data: LoginDto): Promise<AuthResponse> => {
     if (response.data.refresh_token) {
         tokenStore.setRefreshToken(response.data.refresh_token);
     }
-    
-    return response.data;
+    console.log('Login response user:', response.data.user);
+console.log('Login response user:', response.data);
+    return response.data?.user;
 };
 
 export const logout = async (): Promise<void> => {
