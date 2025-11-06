@@ -1,7 +1,6 @@
 import axios from 'axios';
 import type { AxiosRequestConfig, AxiosResponse, AxiosError } from 'axios';
 
-// Simple token storage helpers (client-side only)
 const isBrowser = typeof window !== 'undefined';
 const ACCESS_TOKEN_KEY = 'access_token';
 const REFRESH_TOKEN_KEY = 'refresh_token';
@@ -39,13 +38,12 @@ const api = axios.create({
   }
 });
 
-// Keep track of refresh in-flight to de-duplicate concurrent 401s
+
 let isRefreshing = false;
 let refreshPromise: Promise<string | null> | null = null;
 
 const normalizeUrl = (url?: string): string | undefined => {
   if (!url) return url;
-  // If the generated path already contains /api/v1 but baseURL also ends with /api/v1, strip the prefix from the path
   if (url.startsWith('/api/v1')) return url.replace(/^\/api\/v1/, '');
   return url;
 };
@@ -56,7 +54,6 @@ const refreshAccessToken = async (): Promise<string | null> => {
   if (!refresh) return null;
 
   try {
-    // Backend defines GET /auth/refresh and expects Authorization (access token) + body { refreshToken }
     const resp = await api.request<{ access_token?: string; refresh_token?: string }>({
       method: 'GET',
       url: 'auth/refresh',
@@ -74,7 +71,6 @@ const refreshAccessToken = async (): Promise<string | null> => {
 
     return newAccess;
   } catch (e) {
-    // On failure, clear tokens so app can redirect to login
     tokenStore.clear();
     return null;
   }
@@ -83,8 +79,6 @@ const refreshAccessToken = async (): Promise<string | null> => {
 api.interceptors.request.use(
   async (config: any) => {
     const isPublic = config.isPublic || false;
-
-    // Normalize URL against baseURL that already includes /api/v1
     config.url = normalizeUrl(config.url);
 
     if (!isPublic) {
@@ -112,8 +106,6 @@ api.interceptors.response.use(
   (response: AxiosResponse) => response.data,
   async (error: AxiosError) => {
     const originalRequest: any = (error as any)?.config || {};
-
-    // Avoid infinite loop on refresh endpoint
     const isRefreshCall = typeof originalRequest?.url === 'string' && originalRequest.url.includes('auth/refresh');
 
     const status = (error.response as AxiosResponse | undefined)?.status;
