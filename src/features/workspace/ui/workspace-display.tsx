@@ -3,7 +3,8 @@ import { Button } from "@/shared/ui/button";
 import { Card, CardContent } from "@/shared/ui/card";
 import { BoardCard } from "@/features/dashboard/ui/boad-card";
 import { WorkspaceContext } from "../shared/context";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
+import { WorkspaceProvider } from "./workspace-context";
 
 export function WorkspaceDisplay({
     setIsCreateBoardOpen,
@@ -15,11 +16,17 @@ export function WorkspaceDisplay({
     const {
         searchQuery,
         viewMode,
-        boards: filteredAndSortedBoards,
+        boards,
     } = useContext(WorkspaceContext);
+    const filteredAndSortedBoards = boards
+        // Filter by search query
+        .filter((board) =>
+            board.title.toLowerCase().includes(searchQuery.toLowerCase())
+        )
+
 
     return (
-        <>
+        <WorkspaceProvider>
             {/* Results Info */}
             {searchQuery && (
                 <div className="text-sm text-muted-foreground">
@@ -70,6 +77,7 @@ export function WorkspaceDisplay({
                 >
                     {/* Existing Boards */}
                     {filteredAndSortedBoards.map((board) =>
+
                         viewMode === "grid" ? (
                             <BoardCard key={board.id} board={board} />
                         ) : (
@@ -155,6 +163,6 @@ export function WorkspaceDisplay({
                         ))}
                 </div>
             )}
-        </>
+        </WorkspaceProvider>
     );
 }
